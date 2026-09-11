@@ -1,0 +1,183 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#5b6cff"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="P3 Study"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>P3 Smart Study</title><style>
+:root{--bg:#f6f8fc;--c:#fff;--ink:#172033;--m:#667085;--line:#e4e8f1;--p:#5b6cff;--p2:#7c4dff;--ok:#168a55;--bad:#c43d4b}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;background:linear-gradient(#f9faff,#f4f7fb);color:var(--ink)}.app{max-width:1050px;margin:auto;padding:14px 14px 88px}.top,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.brand{font-weight:950;font-size:22px}.muted{color:var(--m)}.hero{background:linear-gradient(135deg,var(--p),var(--p2));color:white;padding:24px;border-radius:24px;box-shadow:0 12px 35px #5b6cff2b}.hero h1{margin:0 0 6px;font-size:clamp(28px,5vw,42px)}.section{margin-top:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.card{background:var(--c);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 8px 24px #1e293b0b}.subject{cursor:pointer}.ico{font-size:32px}.btn{border:0;border-radius:14px;padding:12px 16px;background:var(--p);color:white;font-weight:850;cursor:pointer}.btn.alt{background:white;color:var(--p);border:1px solid #cfd4ff}.btn.ghost{background:#f2f4f7;color:#344054}.progress{height:10px;background:#e8ecf4;border-radius:99px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,var(--p),var(--p2))}.pill{display:inline-block;padding:6px 10px;background:#eef1ff;color:#4d55bd;border-radius:999px;font-size:13px;font-weight:800}.q{font-size:22px;font-weight:900;line-height:1.5;margin:18px 0;white-space:pre-line}.opts{display:grid;gap:10px}.opt{border:2px solid var(--line);border-radius:16px;padding:15px;cursor:pointer;background:white}.opt.sel{border-color:var(--p);background:#eef1ff}.feedback{margin-top:14px;padding:15px;border-radius:16px}.feedback.ok{background:#e9f8f0;color:#0f6d45}.feedback.no{background:#fff0f1;color:#943743}.hide{display:none!important}.lesson{font-size:18px;line-height:1.7}.example{background:#f7f8ff;border-left:4px solid var(--p);padding:14px;border-radius:12px}.score{font-size:52px;font-weight:950}.chart{display:grid;grid-template-columns:130px 1fr 55px;gap:8px;align-items:center;margin:9px 0}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffeb;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center}.navs{max-width:850px;width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.nav{border:0;background:transparent;padding:9px 5px;color:#667085;font-size:12px;font-weight:800}.nav span{display:block;font-size:20px}.nav.on{color:var(--p)}input,textarea{width:100%;padding:12px;border:1px solid #d8deea;border-radius:12px;font:inherit}textarea{min-height:90px;margin-top:10px;font-size:13px}.wrong{border-top:1px solid var(--line);padding:12px 0}.wrong:first-child{border-top:0}.wrong .qq{font-weight:800;white-space:pre-line}.wrong .ans{margin-top:6px}.tag-no{color:var(--bad);font-weight:800}.tag-ok{color:var(--ok);font-weight:800}.opt{min-height:52px;-webkit-tap-highlight-color:transparent}@media(max-width:620px){.q{font-size:19px}.chart{grid-template-columns:100px 1fr 48px}}
+</style></head><body><div class="app"><div class="top"><div><div class="brand">🎓 P3 Smart Study</div><div class="muted" id="ver"></div></div><button id="install" class="btn alt hide">ติดตั้งแอป</button></div>
+<section id="home"><div class="hero"><h1 id="hello">สวัสดี 👋</h1><p>เรียน → ฝึก → ทบทวน → สอบจำลอง → ดูจุดที่ควรพัฒนา</p></div><div id="ioshint" class="card section hide"><b>📲 ติดตั้งบน iPad</b><div class="muted" style="margin:6px 0 10px">ใน Safari กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น) แล้วเลือก “เพิ่มไปยังหน้าจอโฮม” จากนั้นให้เปิดจากไอคอนทุกครั้ง เพราะประวัติการฝึกใน Safari กับในไอคอนแยกกันคนละที่</div><button class="btn ghost" onclick="dismissIOS()">รับทราบ</button></div><div class="card section"><div class="row"><div><b>🎯 แนะนำวันนี้</b><div class="muted">10 ข้อ • ประมาณ 8–10 นาที</div></div><button class="btn" onclick="daily()">เริ่มฝึกวันนี้</button></div><div class="progress" style="margin-top:12px"><div class="bar" id="overall" style="width:0"></div></div></div><div class="grid section" id="subjects"></div><div class="grid section"><div class="card"><h3>🔄 ทบทวนข้อที่พลาด</h3><p class="muted" id="mistakes"></p><button class="btn alt" onclick="review()">เริ่มทบทวน</button></div><div class="card"><h3>📝 Mock Test</h3><p class="muted">25 ข้อ ครบ 5 วิชา เปลี่ยนคำตอบได้ก่อนกดถัดไป เฉลยตอนจบ</p><button class="btn alt" onclick="mock()">เริ่มสอบ</button></div></div></section>
+<section id="subject" class="hide"><div class="row"><button class="btn ghost" onclick="home()">← กลับ</button><span class="pill" id="subpill"></span></div><h1 id="subname"></h1><div id="skilllist"></div></section>
+<section id="lesson" class="hide"><div class="row"><button class="btn ghost" onclick="openSubject(curSubject)">← กลับ</button><span class="pill" id="lessonid"></span></div><div class="card section"><h1 id="lessontitle"></h1><div class="lesson"><h3>📌 ทบทวนก่อน</h3><p id="lessontext"></p><div class="example"><b>วิธีเรียนหัวข้อนี้</b><br>อ่านแนวคิดให้เข้าใจ แล้วทำโจทย์หลายแบบ หากตอบผิด ระบบจะอธิบายเหตุผลและเก็บไว้ใน “ข้อที่พลาด”</div></div><div class="row"><button class="btn alt" onclick="practice(5)">ฝึก 5 ข้อ</button><button class="btn" onclick="practice(10)">ฝึก 10 ข้อ</button></div></div></section>
+<section id="quiz" class="hide"><div class="row"><button class="btn ghost" onclick="quit()">✕ ออก</button><span class="pill" id="mode"></span></div><div class="card section"><div class="row"><span id="qnum"></span><span id="scorelive"></span></div><div class="progress"><div class="bar" id="qbar"></div></div><div class="q" id="prompt"></div><div class="opts" id="opts"></div><div id="feedback" class="hide"></div><div class="row" style="margin-top:14px"><button class="btn alt" id="hint" onclick="hint()">💡 Hint</button><button class="btn" id="next" onclick="next()" disabled>ถัดไป →</button></div></div></section>
+<section id="result" class="hide"><div class="card"><div class="row"><div><div class="muted">ผลครั้งนี้</div><div class="score" id="finalscore"></div><div id="message"></div></div><button class="btn" onclick="home()">กลับหน้าหลัก</button></div></div><div class="card section"><h3>📊 แยกตามทักษะ</h3><div id="breakdown"></div></div><div class="card section"><h3>📝 เฉลยข้อที่ตอบผิด</h3><div id="wronglist"></div></div></section>
+<section id="progress" class="hide"><h1>📈 ความก้าวหน้า</h1><div class="grid"><div class="card"><b>ทำโจทย์แล้ว</b><div class="score" id="done">0</div></div><div class="card"><b>Accuracy</b><div class="score" id="acc">0%</div></div></div><div class="card section"><h3>รายวิชา</h3><div id="substats"></div></div><div class="card section"><h3>ควรฝึกเพิ่ม</h3><div id="weak"></div></div></section>
+<section id="parent" class="hide"><h1>👨‍👩‍👧 Parent Dashboard</h1><div class="card"><h3>ชื่อเล่นน้อง</h3><input id="name" placeholder="เช่น น้องเมย์"><div style="margin-top:10px"><button class="btn" onclick="saveName()">บันทึก</button></div></div><div class="card section"><h3>คำแนะนำ</h3><div id="preco"></div></div><div class="card section"><h3>💾 สำรอง / ย้ายประวัติการฝึก</h3><div class="muted">ประวัติเก็บอยู่ในเครื่องนี้เท่านั้น ถ้าจะย้ายไป iPad เครื่องอื่น หรือย้ายจาก Safari ไปเปิดจากไอคอน ให้กดสร้างรหัสสำรอง ส่งรหัสไปอีกเครื่อง แล้ววางในช่องนี้และกดกู้คืน</div><textarea id="backup" placeholder="รหัสสำรองจะแสดงที่นี่ หรือวางรหัสเพื่อกู้คืน"></textarea><div class="row" style="margin-top:10px;justify-content:flex-start"><button class="btn alt" onclick="exportData()">สร้างรหัสสำรอง</button><button class="btn ghost" onclick="importData()">กู้คืนจากรหัส</button></div></div><div class="card section"><button class="btn ghost" onclick="resetAll()">ล้างประวัติการฝึก</button></div></section>
+</div><nav class="bottom"><div class="navs"><button class="nav on" onclick="nav('home',this)"><span>🏠</span>หน้าหลัก</button><button class="nav" onclick="nav('progress',this)"><span>📈</span>ความก้าวหน้า</button><button class="nav" onclick="mock()"><span>📝</span>สอบจำลอง</button><button class="nav" onclick="nav('parent',this)"><span>👨‍👩‍👧</span>ผู้ปกครอง</button></div></nav><script src="data.js"></script><script>
+const D=window.APP_DATA,icons={};Object.entries(D.subjects).forEach(([k,v])=>icons[k]=v.icon);const KEY='p3smart04';let st=JSON.parse(localStorage.getItem(KEY)||'{"name":"","stats":{},"mistakes":[],"sessions":[]}'),curSubject='',curSkill='',session=[],qi=0,results=[],quizMode='practice',locked=false,deferred=null,sel=null;const V=['home','subject','lesson','quiz','result','progress','parent'];
+function save(){localStorage.setItem(KEY,JSON.stringify(st))}function show(v){V.forEach(x=>document.getElementById(x).classList.toggle('hide',x!==v));scrollTo(0,0)}function nav(v,b){show(v);document.querySelectorAll('.nav').forEach(x=>x.classList.remove('on'));if(b)b.classList.add('on');if(v==='progress'||v==='parent')statsView()}function home(){renderHome();show('home')}
+function skillMeta(id){for(const [sub,o] of Object.entries(D.subjects)){let s=o.skills.find(x=>x[0]===id);if(s)return {subject:sub,id:s[0],name:s[1],lesson:s[2]}}}
+function renderHome(){document.getElementById('ver').textContent='MVP '+D.version+' • QA '+(QA_ISSUES.length?'⚠️':'✓')+' • PWA/Offline-ready';document.getElementById('hello').textContent='สวัสดี '+(st.name?st.name+' ':'')+'👋';let b=document.getElementById('subjects');b.innerHTML='';let touched=0,total=0;for(const [sub,o] of Object.entries(D.subjects)){let t=o.skills.filter(s=>st.stats[s[0]]?.n).length;touched+=t;total+=o.skills.length;b.innerHTML+=`<div class="card subject" onclick="openSubject('${sub}')"><div class="ico">${o.icon}</div><h3>${sub}</h3><div class="muted">${t}/${o.skills.length} skills ที่เคยฝึก</div><div class="progress" style="margin-top:9px"><div class="bar" style="width:${t/o.skills.length*100}%"></div></div></div>`}document.getElementById('overall').style.width=(total?touched/total*100:0)+'%';document.getElementById('mistakes').textContent=st.mistakes.length?`มี ${st.mistakes.length} ข้อรอทบทวน`:'ยังไม่มีข้อที่ต้องทบทวน'}
+function openSubject(s){curSubject=s;document.getElementById('subname').textContent=icons[s]+' '+s;document.getElementById('subpill').textContent='ป.3';let h='';for(const sk of D.subjects[s].skills){let x=st.stats[sk[0]],p=x?.n?Math.round(x.ok/x.n*100):null;h+=`<div class="card section"><div class="row"><div><b>${sk[1]}</b><div class="muted">${sk[2]}</div><small>${sk[0]}</small></div><div><b>${p===null?'ยังไม่เริ่ม':p+'%'}</b><br><button class="btn alt" onclick="openLesson('${sk[0]}')">เรียน/ฝึก</button></div></div></div>`}document.getElementById('skilllist').innerHTML=h;show('subject')}
+function openLesson(id){curSkill=id;let m=skillMeta(id);curSubject=m.subject;document.getElementById('lessonid').textContent=id;document.getElementById('lessontitle').textContent=m.name;document.getElementById('lessontext').textContent=m.lesson;show('lesson')}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function fmt(v){return typeof v==='number'?v.toLocaleString('en-US'):String(v)}
+function qValid(q){
+ if(!q||!q.prompt||!q.explanation||!Array.isArray(q.options)||q.options.length!==4)return false;
+ if(!Number.isInteger(q.answer)||q.answer<0||q.answer>3)return false;
+ let n=q.options.map(x=>String(x).trim().toLocaleLowerCase());
+ return new Set(n).size===4;
+}
+function make(prompt,ops,ans,exp,skill,subject,h='ลองหาคำสำคัญในโจทย์ แล้วตัดตัวเลือกที่ไม่ใช่ออกก่อน'){
+ let display=ops.map(fmt), z=display.map((t,i)=>({t,c:i===ans}));z=shuffle(z);
+ let q={prompt,options:z.map(x=>x.t),answer:z.findIndex(x=>x.c),explanation:exp,skill,subject,hint:h,uid:skill+'-'+prompt};
+ if(!qValid(q))throw new Error('QA rejected question: '+prompt);
+ return q
+}
+function uniqueDistractors(correct,candidates){
+ let c=fmt(correct),seen=new Set([c]),out=[];
+ for(const v of candidates){let s=fmt(v);if(!seen.has(s)){seen.add(s);out.push(v)}if(out.length===3)break}
+ if(out.length<3)throw new Error('Not enough unique distractors');
+ return [correct,...out]
+}
+function timeText(mins){let h=Math.floor(mins/60),m=mins%60;return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`}
+function rawMathQ(skill){
+ if(skill==='M01'){
+   let dg=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,4),n=dg[0]*1000+dg[1]*100+dg[2]*10+dg[3];
+   let pos=rand(0,3),names=['หลักพัน','หลักร้อย','หลักสิบ','หลักหน่วย'],pl=[1000,100,10,1],d=dg[pos];
+   let ops=[d*pl[pos],...pl.filter((_,i)=>i!==pos).map(x=>d*x)];
+   return make(`เลข ${d} ที่อยู่ใน${names[pos]}ของจำนวน ${fmt(n)} มีค่าเท่าใด`,ops,0,
+      `เลข ${d} อยู่ใน${names[pos]} จึงมีค่า ${d} × ${fmt(pl[pos])} = ${fmt(d*pl[pos])}`,skill,'คณิตศาสตร์',
+      'หลักพัน × 1,000 • หลักร้อย × 100 • หลักสิบ × 10 • หลักหน่วย × 1')
+ }
+ if(skill==='M02'){
+   let a=rand(1200,4800),b=rand(300,1900),sum=a+b;
+   let ops=uniqueDistractors(sum,[sum+100,sum-100,sum+10,sum-10,sum+1000,sum-1000]);
+   return make(`${fmt(a)} + ${fmt(b)} เท่ากับเท่าใด`,ops,0,
+      `${fmt(a)} + ${fmt(b)} = ${fmt(sum)}`,skill,'คณิตศาสตร์')
+ }
+ if(skill==='M03'){
+   if(Math.random()<.5){
+     let a=rand(2,9),b=rand(2,9),p=a*b;
+     let ops=uniqueDistractors(b,[b+1,b-1,b+2,a,p-a,b+3].filter(x=>x>0));
+     return make(`มีขนม ${p} ชิ้น แบ่งให้เด็ก ${a} คน คนละเท่า ๆ กัน จะได้คนละกี่ชิ้น`,ops,0,
+        `${p} ÷ ${a} = ${b} เพราะ ${a} × ${b} = ${p}`,skill,'คณิตศาสตร์',
+        'การหารคือการแบ่งเท่า ๆ กัน ลองคิดว่า จำนวนคน × กี่ชิ้น จึงได้ขนมทั้งหมด')
+   }
+   let a=rand(3,9),b=rand(3,12),p=a*b;
+   let ops=uniqueDistractors(p,[p+a,p-a,p+b,p-b,p+10,p-10,p+1,p-1].filter(x=>x>0));
+   return make(`มีของ ${a} กลุ่ม กลุ่มละ ${b} ชิ้น มีทั้งหมดกี่ชิ้น`,ops,0,
+      `${a} × ${b} = ${p}`,skill,'คณิตศาสตร์')
+ }
+ if(skill==='M04'){
+   let den=[4,6,8][rand(0,2)],num=rand(1,den-1),correct=`${num}/${den}`;
+   let cand=[
+     `${den-num}/${den}`,`${den}/${num}`,`${num}/${den+1}`,`${Math.max(1,num-1)}/${den}`,
+     `${Math.min(den,num+1)}/${den}`,`${num}/${Math.max(1,den-1)}`
+   ];
+   let ops=uniqueDistractors(correct,cand);
+   return make(`แบ่งขนมเท่ากัน ${den} ส่วน ใช้ไป ${num} ส่วน เขียนเป็นเศษส่วนได้อย่างไร`,ops,0,
+      `ใช้ ${num} ส่วนจากทั้งหมด ${den} ส่วน จึงเป็น ${correct}`,skill,'คณิตศาสตร์')
+ }
+ if(skill==='M05'){
+   let price=rand(12,35),qty=rand(2,4),cost=price*qty,pay=Math.ceil(cost/50)*50;if(pay===cost)pay+=50;
+   let ch=pay-cost,ops=uniqueDistractors(ch,[ch+5,ch+10,ch-5,ch+20,ch-10].filter(x=>x>=0));
+   return make(`ของชิ้นละ ${price} บาท ซื้อ ${qty} ชิ้น จ่าย ${pay} บาท ได้เงินทอนเท่าใด`,ops,0,
+      `${price} × ${qty} = ${cost} บาท และ ${pay} - ${cost} = ${ch} บาท`,skill,'คณิตศาสตร์')
+ }
+ if(skill==='M06'){
+   let h=rand(8,15),m=[5,10,15,20,25,30,35,40][rand(0,7)],add=[20,30,40][rand(0,2)];
+   let start=h*60+m,tot=start+add,correct=timeText(tot);
+   let times=uniqueDistractors(correct,[tot+10,tot-10,tot+30,tot-30,tot+60,tot-60].filter(x=>x>=0).map(timeText));
+   return make(`เวลา ${timeText(start)} อีก ${add} นาที เป็นเวลาใด`,times,0,
+      `เริ่มที่ ${timeText(start)} แล้วบวก ${add} นาที จึงเป็น ${correct}`,skill,'คณิตศาสตร์',
+      'บวก “นาที” ก่อน ถ้าครบ 60 นาที ให้เพิ่มชั่วโมง 1 ชั่วโมง')
+ }
+ if(skill==='M07'){
+   let k=rand(0,6),a=rand(2,9);
+   if(k===0)return make('หน่วยใดเหมาะกับการวัดความยาวของดินสอ',['เซนติเมตร','กิโลเมตร','กิโลกรัม','ลิตร'],0,'ดินสอยาวไม่มาก จึงเหมาะกับหน่วยเซนติเมตร',skill,'คณิตศาสตร์','ถามเรื่องความยาว น้ำหนัก หรือปริมาตร? แล้วดูว่าสิ่งนั้นเล็กหรือใหญ่')
+   if(k===1)return make('หน่วยใดเหมาะกับการวัดระยะทางจากกรุงเทพฯ ไปเชียงใหม่',['กิโลเมตร','เซนติเมตร','กรัม','มิลลิลิตร'],0,'ระยะทางระหว่างจังหวัดไกลมาก จึงใช้หน่วยกิโลเมตร',skill,'คณิตศาสตร์','ถามเรื่องความยาว น้ำหนัก หรือปริมาตร? แล้วดูว่าสิ่งนั้นเล็กหรือใหญ่')
+   if(k===2)return make('หน่วยใดเหมาะกับการชั่งน้ำหนักแตงโม 1 ลูก',['กิโลกรัม','เมตร','ลิตร','เซนติเมตร'],0,'น้ำหนักใช้หน่วยกรัมหรือกิโลกรัม แตงโมค่อนข้างหนักจึงใช้กิโลกรัม',skill,'คณิตศาสตร์','ถามเรื่องความยาว น้ำหนัก หรือปริมาตร? แล้วดูว่าสิ่งนั้นเล็กหรือใหญ่')
+   if(k===3)return make('หน่วยใดเหมาะกับการบอกปริมาตรน้ำในขวดน้ำดื่มขวดเล็ก',['มิลลิลิตร','กิโลกรัม','เมตร','กิโลเมตร'],0,'ปริมาตรของเหลวใช้ลิตรหรือมิลลิลิตร ขวดเล็กจึงใช้มิลลิลิตร',skill,'คณิตศาสตร์','ถามเรื่องความยาว น้ำหนัก หรือปริมาตร? แล้วดูว่าสิ่งนั้นเล็กหรือใหญ่')
+   if(k===4)return make(`${a} เมตร เท่ากับกี่เซนติเมตร`,[a*100,a*10,a*1000,a],0,`1 เมตร = 100 เซนติเมตร จึงได้ ${a} × 100 = ${fmt(a*100)} เซนติเมตร`,skill,'คณิตศาสตร์','1 เมตร = 100 เซนติเมตร')
+   if(k===5)return make(`${a} กิโลกรัม เท่ากับกี่กรัม`,[a*1000,a*100,a*10,a],0,`1 กิโลกรัม = 1,000 กรัม จึงได้ ${a} × 1,000 = ${fmt(a*1000)} กรัม`,skill,'คณิตศาสตร์','1 กิโลกรัม = 1,000 กรัม')
+   return make(`${a} ลิตร เท่ากับกี่มิลลิลิตร`,[a*1000,a*100,a*10,a],0,`1 ลิตร = 1,000 มิลลิลิตร จึงได้ ${a} × 1,000 = ${fmt(a*1000)} มิลลิลิตร`,skill,'คณิตศาสตร์','1 ลิตร = 1,000 มิลลิลิตร')
+ }
+ if(skill==='M08'){
+   let k=rand(0,2);
+   if(k===1){
+     let a=rand(3,12),p=4*a;
+     let ops=uniqueDistractors(p,[a*a,2*a,p+4,p-4,3*a,p+2].filter(x=>x>0));
+     return make(`สี่เหลี่ยมจัตุรัสยาวด้านละ ${a} ซม. รอบรูปยาวเท่าใด`,ops,0,
+        `สี่เหลี่ยมจัตุรัสมี 4 ด้านยาวเท่ากัน รอบรูป = ${a} × 4 = ${p} ซม.`,skill,'คณิตศาสตร์','รอบรูปคือความยาวของทุกด้านรวมกัน')
+   }
+   if(k===2){
+     let sh=[['สามเหลี่ยม',3],['สี่เหลี่ยม',4],['ห้าเหลี่ยม',5],['หกเหลี่ยม',6]][rand(0,3)],c=sh[1];
+     let ops=uniqueDistractors(c,[c+1,c-1,c+2,c-2,c+3].filter(x=>x>0));
+     return make(`รูป${sh[0]}มีกี่ด้าน`,ops,0,`รูป${sh[0]}มี ${c} ด้าน และมี ${c} มุม`,skill,'คณิตศาสตร์','ชื่อรูปบอกจำนวนด้าน เช่น สามเหลี่ยม = 3 ด้าน')
+   }
+   let a=rand(4,10),b=rand(3,8),p=2*(a+b);
+   let ops=uniqueDistractors(p,[a*b,a+b,p+2,p-2,p+4,p-4].filter(x=>x>0));
+   return make(`สี่เหลี่ยมผืนผ้ายาว ${a} ซม. กว้าง ${b} ซม. รอบรูปยาวเท่าใด`,ops,0,
+      `รอบรูป = ${a} + ${b} + ${a} + ${b} = ${p} ซม.`,skill,'คณิตศาสตร์')
+ }
+ if(Math.random()<.5){
+   let days=['จันทร์','อังคาร','พุธ','พฤหัสบดี'],v=shuffle([12,15,18,20,24,27,30,33]).slice(0,4);
+   let tbl=days.map((d,i)=>`วัน${d} ${v[i]} ถ้วย`).join('\n');
+   if(Math.random()<.5){
+     let mx=v.indexOf(Math.max(...v));
+     let ops=[days[mx],...days.filter((_,i)=>i!==mx)].map(d=>'วัน'+d);
+     return make(`ร้านขายไอศกรีมจดยอดขายไว้ดังนี้\n${tbl}\nวันใดขายได้มากที่สุด`,ops,0,`วัน${days[mx]}ขายได้ ${v[mx]} ถ้วย ซึ่งมากที่สุด`,skill,'คณิตศาสตร์','เปรียบเทียบตัวเลขทุกวัน แล้วหาตัวที่มากที่สุด')
+   }
+   let i=rand(0,2),j=rand(i+1,3),t=v[i]+v[j];
+   let ops=uniqueDistractors(t,[t+10,t-10,Math.abs(v[i]-v[j]),t+1,t-1].filter(x=>x>0));
+   return make(`ร้านขายไอศกรีมจดยอดขายไว้ดังนี้\n${tbl}\nวัน${days[i]}และวัน${days[j]}ขายได้รวมกันกี่ถ้วย`,ops,0,`${v[i]} + ${v[j]} = ${t} ถ้วย`,skill,'คณิตศาสตร์','หาตัวเลขของสองวันที่โจทย์ถาม แล้วนำมาบวกกัน')
+ }
+ let s=rand(2,8),start=rand(1,5)*s,correct=start+4*s;
+ let ops=uniqueDistractors(correct,[start+5*s,start+3*s,start+4*s+1,start+4*s-1,start+6*s]);
+ return make(`ลำดับ ${start}, ${start+s}, ${start+2*s}, ${start+3*s}, ___ จำนวนถัดไปคือ`,ops,0,
+    `เพิ่มครั้งละ ${s} จึงได้ ${correct}`,skill,'คณิตศาสตร์')
+}
+function mathQ(skill){
+ for(let i=0;i<50;i++){try{let q=rawMathQ(skill);if(qValid(q))return q}catch(e){}}
+ throw new Error('ไม่สามารถสร้างโจทย์ที่ผ่าน QA ได้: '+skill)
+}
+function preflightQA(){
+ let issues=[];
+ for(const q of D.fixed){
+   if(!qValid({prompt:q.prompt,options:q.options,answer:q.answer,explanation:q.explanation}))issues.push('Fixed: '+q.prompt)
+ }
+ for(const [sub,o] of Object.entries(D.subjects)){
+   if(sub==='คณิตศาสตร์')continue;
+   for(const sk of o.skills){
+     if(!D.fixed.some(x=>x.subject===sub&&x.skill===sk[0]))issues.push('Missing content: '+sub+' '+sk[0])
+   }
+ }
+ for(const sk of D.subjects['คณิตศาสตร์'].skills){
+   for(let i=0;i<100;i++){try{if(!qValid(mathQ(sk[0])))issues.push('Math invalid: '+sk[0])}catch(e){issues.push('Math error: '+sk[0]);break}}
+ }
+ return [...new Set(issues)]
+}
+const QA_ISSUES=preflightQA();
+if(QA_ISSUES.length)console.error('P3 Smart Study QA issues',QA_ISSUES);
+function pool(subject,skill){
+ if(subject==='คณิตศาสตร์')return [mathQ(skill),mathQ(skill),mathQ(skill),mathQ(skill)];
+ let a=D.fixed.filter(x=>x.subject===subject&&x.skill===skill);
+ return shuffle(a).map(x=>make(x.prompt,x.options,x.answer,x.explanation,x.skill,x.subject))
+}
+function practice(n){quizMode='practice';let m=skillMeta(curSkill);session=[];let p=pool(m.subject,curSkill);if(m.subject==='คณิตศาสตร์'){let seen=new Set();for(let t=0;t<n*30&&session.length<n;t++){let q=mathQ(curSkill);if(!seen.has(q.prompt)){seen.add(q.prompt);session.push(q)}}}else{if(!p.length){alert('หัวข้อนี้ยังไม่ผ่าน Content QA จึงยังไม่เปิดให้ฝึก');return}session=shuffle(p).slice(0,Math.min(n,p.length));if(session.length<n)alert(`หัวข้อนี้มีโจทย์ที่ตรวจแล้ว ${session.length} ข้อ จึงยังไม่วนข้อเดิมให้น้อง`)}startSession('ฝึก • '+m.name)}
+function daily(){quizMode='daily';session=[];let all=[];for(const [sub,o] of Object.entries(D.subjects))for(const sk of o.skills){let p=pool(sub,sk[0]);if(sub!=='คณิตศาสตร์'&&!p.length)continue;let x=st.stats[sk[0]],rate=x?.n?x.ok/x.n:.55;all.push({sub,skill:sk[0],rate,n:x?.n||0})}all.sort((a,b)=>a.rate-b.rate||a.n-b.n);let used=new Set();for(let i=0;i<all.length&&session.length<10;i++){let x=all[i],p=pool(x.sub,x.skill),q=x.sub==='คณิตศาสตร์'?mathQ(x.skill):p.find(z=>!used.has(z.uid));if(q){used.add(q.uid);session.push(q)}}startSession('ฝึกแนะนำวันนี้')}
+function review(){if(!st.mistakes.length){alert('ยังไม่มีข้อที่ต้องทบทวนครับ');return}quizMode='review';session=shuffle(st.mistakes).slice(0,10);startSession('ทบทวนข้อที่เคยพลาด')}
+function mock(){quizMode='mock';session=[];let used=new Set();for(const [sub,o] of Object.entries(D.subjects)){let count=0;for(const sk of shuffle(o.skills)){if(count>=5)break;let id=sk[0],p=pool(sub,id),q=sub==='คณิตศาสตร์'?mathQ(id):p.find(z=>!used.has(z.uid));if(q){used.add(q.uid);session.push(q);count++}}}session=shuffle(session);startSession(`Mock Test • ${session.length} ข้อ`)}
+function startSession(label){if(QA_ISSUES.length){alert('ระบบตรวจพบข้อสอบที่ไม่ผ่าน QA กรุณาอย่าให้น้องทำเวอร์ชันนี้');return}qi=0;results=[];locked=false;document.getElementById('mode').textContent=label;show('quiz');renderQ()}function renderQ(){locked=false;sel=null;let x=session[qi];document.getElementById('qnum').textContent=`ข้อ ${qi+1}/${session.length}`;document.getElementById('qbar').style.width=((qi+1)/session.length*100)+'%';document.getElementById('prompt').textContent=x.prompt;document.getElementById('opts').innerHTML=x.options.map((o,i)=>`<div class="opt" onclick="choose(${i},this)"><b>${'ABCD'[i]}.</b> ${o}</div>`).join('');document.getElementById('feedback').className='hide';document.getElementById('next').disabled=true;document.getElementById('hint').classList.toggle('hide',quizMode==='mock');document.getElementById('scorelive').textContent=results.length?`ถูก ${results.filter(r=>r.ok).length} ข้อ`:''}
+function choose(i,el){if(quizMode==='mock'){document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');sel=i;document.getElementById('next').disabled=false;return}if(locked)return;locked=true;document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');let x=session[qi],ok=i===x.answer;results.push({q:x,ok,choice:i});if(quizMode!=='mock'){record(x,ok);let f=document.getElementById('feedback');f.className='feedback '+(ok?'ok':'no');f.innerHTML=`<b>${ok?'✅ ถูกต้อง!':'💡 มาดูวิธีคิดกัน'}</b><br>${x.explanation}${ok?'':`<br><b>คำตอบที่ถูก:</b> ${x.options[x.answer]}`}`}document.getElementById('next').disabled=false}
+function next(){if(quizMode==='mock'){if(sel===null)return;let x=session[qi];results.push({q:x,ok:sel===x.answer,choice:sel})}if(qi<session.length-1){qi++;renderQ()}else finish()}function finish(){if(quizMode==='mock')for(const r of results)record(r.q,r.ok);let sc=results.filter(r=>r.ok).length,p=Math.round(sc/session.length*100);document.getElementById('finalscore').textContent=`${sc}/${session.length}`;document.getElementById('message').textContent=p>=85?'ยอดเยี่ยม 🌟':p>=70?'ดีมาก 👍':p>=50?'กำลังพัฒนาได้ดี 📚':'ค่อย ๆ ฝึกทีละเรื่องนะ 🌱';let by={};for(const r of results){let id=r.q.skill;(by[id]??={n:0,ok:0});by[id].n++;if(r.ok)by[id].ok++}document.getElementById('breakdown').innerHTML=Object.entries(by).map(([id,v])=>{let m=skillMeta(id),z=Math.round(v.ok/v.n*100);return `<div class="chart"><span>${m?.name||id}</span><div class="progress"><div class="bar" style="width:${z}%"></div></div><b>${z}%</b></div>`}).join('');let wr=results.filter(r=>!r.ok);document.getElementById('wronglist').innerHTML=wr.length?wr.map(r=>`<div class="wrong"><div class="qq">${esc(r.q.prompt)}</div><div class="ans"><span class="tag-no">ตอบ:</span> ${esc(r.q.options[r.choice])}<br><span class="tag-ok">ที่ถูก:</span> ${esc(r.q.options[r.q.answer])}</div><div class="muted">${esc(r.q.explanation)}</div></div>`).join(''):'<div class="muted">ถูกทุกข้อ เก่งมาก 🎉</div>';st.sessions.push({t:Date.now(),mode:quizMode,score:sc,total:session.length});save();statsView();show('result')}
+function record(x,ok){let a=st.stats[x.skill]||(st.stats[x.skill]={n:0,ok:0});a.n++;if(ok)a.ok++;if(!ok){st.mistakes=st.mistakes.filter(m=>m.uid!==x.uid);st.mistakes.push(x);if(st.mistakes.length>60)st.mistakes.shift()}else st.mistakes=st.mistakes.filter(m=>m.uid!==x.uid);save()}function hint(){alert('💡 '+session[qi].hint)}function quit(){if(confirm('ออกจากชุดนี้ไหม?'))home()}
+function statsView(){let vals=Object.values(st.stats),n=vals.reduce((a,x)=>a+x.n,0),ok=vals.reduce((a,x)=>a+x.ok,0),acc=n?Math.round(ok/n*100):0;document.getElementById('done').textContent=n;document.getElementById('acc').textContent=acc+'%';let h='';for(const [sub,o] of Object.entries(D.subjects)){let arr=o.skills.map(s=>st.stats[s[0]]).filter(Boolean),sn=arr.reduce((a,x)=>a+x.n,0),so=arr.reduce((a,x)=>a+x.ok,0),p=sn?Math.round(so/sn*100):0;h+=`<div class="chart"><span>${o.icon} ${sub}</span><div class="progress"><div class="bar" style="width:${p}%"></div></div><b>${sn?p+'%':'-'}</b></div>`}document.getElementById('substats').innerHTML=h;let w=[];for(const [id,x] of Object.entries(st.stats))if(x.n>=2)w.push({id,p:x.ok/x.n,n:x.n});w.sort((a,b)=>a.p-b.p);let wh=w.slice(0,6).map(x=>{let m=skillMeta(x.id);return `<div class="card section"><b>${icons[m.subject]} ${m.name}</b><div class="muted">${Math.round(x.p*100)}% จาก ${x.n} ข้อ • แนะนำอ่าน Mini Lesson แล้วฝึกอีก 5 ข้อ</div></div>`}).join('')||'<div class="muted">ทำโจทย์เพิ่มอีกนิด ระบบจะเริ่มวิเคราะห์จุดที่ควรฝึก</div>';document.getElementById('weak').innerHTML=wh;document.getElementById('preco').innerHTML=wh;document.getElementById('name').value=st.name||''}
+function saveName(){st.name=document.getElementById('name').value.trim();save();renderHome();alert('บันทึกแล้ว')}function resetAll(){if(confirm('ล้างประวัติทั้งหมดใช่ไหม?')){st={name:st.name,stats:{},mistakes:[],sessions:[],iosHintDone:st.iosHintDone};save();statsView();renderHome()}}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;document.getElementById('install').classList.remove('hide')});document.getElementById('install').onclick=async()=>{if(deferred){deferred.prompt();deferred=null}};function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function isIOS(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function isStandalone(){return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}
+function dismissIOS(){st.iosHintDone=true;save();document.getElementById('ioshint').classList.add('hide')}
+if(isIOS()&&!isStandalone()&&!st.iosHintDone)document.getElementById('ioshint').classList.remove('hide');
+function exportData(){let code=btoa(unescape(encodeURIComponent(JSON.stringify(st))));let box=document.getElementById('backup');box.value=code;box.select();if(navigator.clipboard)navigator.clipboard.writeText(code).then(()=>alert('คัดลอกรหัสสำรองแล้ว นำไปวางในอีกเครื่องได้เลย'),()=>alert('กดค้างที่ช่องรหัสแล้วเลือก “คัดลอก”'));else alert('กดค้างที่ช่องรหัสแล้วเลือก “คัดลอก”')}
+function importData(){let code=document.getElementById('backup').value.trim();if(!code){alert('วางรหัสสำรองลงในช่องก่อน');return}try{let d=JSON.parse(decodeURIComponent(escape(atob(code))));if(!d||typeof d.stats!=='object'||!Array.isArray(d.mistakes))throw 0;if(!confirm('กู้คืนประวัติจากรหัสนี้? ประวัติปัจจุบันในเครื่องนี้จะถูกแทนที่'))return;st={name:d.name||'',stats:d.stats,mistakes:d.mistakes,sessions:Array.isArray(d.sessions)?d.sessions:[],iosHintDone:true};save();renderHome();statsView();alert('กู้คืนเรียบร้อย')}catch(e){alert('รหัสไม่ถูกต้อง ลองคัดลอกใหม่อีกครั้ง')}}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('SW',e));
+renderHome();statsView();
+</script></body></html>
