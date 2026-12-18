@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เก่งแปลงหน่วย ป.3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#15171b);--card:light-dark(#fff,#1f2227);--ink:light-dark(#1f2430,#f1f2f4);--mute:light-dark(#626b78,#a3abb6);--line:light-dark(#e6e0d8,#353941);--soft:light-dark(#f3eee7,#272b32);--blue:#2f6fd6;--ok:#1d9a52;--okbg:light-dark(#e6f6ec,#173326);--no:#d0453f;--nobg:light-dark(#fdeceb,#3a1f1f);--gold:#f2b705;--c:#2f6fd6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Mali,"Leelawadee UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+[hidden]{display:none!important}
+.top{background:var(--c);color:#fff;padding:20px 0 22px;transition:background .3s}
+.top h1{font-size:clamp(28px,5vw,42px)}
+.top p{margin:4px 0 0;opacity:.95}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.back{background:rgba(255,255,255,.2);border:0;border-radius:12px;padding:8px 14px;color:#fff;font-weight:700;min-height:44px}
+.sec{padding:18px 0 48px}
+.lbl{font-weight:700;font-size:20px;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:44px}
+.card.big{border-color:var(--gold);border-width:3px}
+.card .ic{font-size:30px;line-height:1}
+.card b{font-size:20px}
+.card small{color:var(--mute);font-size:15px}
+.card .st{font-size:15px;color:var(--mute)}
+.fam{border-top:6px solid var(--fc)}
+.lv{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;min-height:56px;margin-bottom:8px}
+.lv .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--fc,var(--c));color:#fff;display:grid;place-items:center;font-weight:700}
+.lv .t{flex:1}.lv .t small{display:block;color:var(--mute);font-size:14px}
+.lv .s{font-size:18px;white-space:nowrap}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}
+.panel h2{font-size:clamp(22px,3.6vw,28px);margin-bottom:10px}
+.panel svg{width:100%;height:auto;display:block}
+.key{background:light-dark(#fff6d6,#3a3216);border-left:6px solid var(--gold);border-radius:12px;padding:10px 14px;margin:12px 0}
+.warn{color:var(--no);font-weight:700}
+.tbl{border-collapse:collapse;width:100%;margin:10px 0;font-size:17px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--soft)}
+.rhyme{background:var(--soft);border-radius:14px;padding:12px 16px;font-size:20px;line-height:1.9;margin:10px 0;text-align:center}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.btn{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 18px;font-weight:700;min-height:48px}
+.btn.pri{background:var(--c);border-color:var(--c);color:#fff}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0 0;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--c)}
+.box{display:inline-flex;gap:3px;vertical-align:middle;margin:0 4px}
+.box span{width:30px;height:38px;border:2px solid var(--line);border-radius:7px;display:grid;place-items:center;font-weight:700;background:var(--card)}
+.box span.z{background:light-dark(#fff1c2,#4a3d10);border-color:var(--gold)}
+.box span.bg{background:light-dark(#dbe7fb,#22355a)}
+.demo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:44px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+/* quiz */
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:var(--mute);font-weight:700}
+.prog{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;margin-bottom:14px}.prog i{display:block;height:100%;background:var(--c);transition:width .3s}
+.q{font-size:clamp(21px,3.4vw,27px);font-weight:700;line-height:1.5;margin:6px 0 14px}
+.ans{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:21px}
+.ans input{width:150px;font:inherit;font-size:24px;font-weight:700;text-align:center;border:3px solid var(--line);border-radius:14px;padding:8px;background:var(--card);color:var(--ink);min-height:54px}
+.ans input.sm{width:120px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:14px;font-size:21px;font-weight:700;min-height:60px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--no);background:var(--nobg)}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px}
+.fb.ok{background:var(--okbg);border:2px solid var(--ok)}.fb.no{background:var(--nobg);border:2px solid var(--no)}
+.fb h3{font-size:21px;margin-bottom:6px}
+.steps{margin:6px 0 0;padding-left:22px}.steps li{margin:4px 0}
+.hint{margin-top:14px;background:var(--soft);border-radius:14px;padding:12px}
+.done{text-align:center}
+.done .big{font-size:60px;line-height:1.1}
+.foot{color:var(--mute);font-size:14px;text-align:center;margin-top:30px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="bar"><button class="back" id="back" hidden>← กลับ</button></div>
+  <h1 id="ttl">เก่งแปลงหน่วย ป.3</h1>
+  <p id="sub">ความยาว · การชั่ง · การตวง · เงิน — เรียนเคล็ดลับจำ แล้วฝึกเป็นด่าน มีวิธีทำทุกข้อ</p>
+</div></header>
+<main class="wrap sec" id="app"></main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fm=n=>Number(n).toLocaleString('en-US');
+const num=x=>{const s=String(x).replace(/[^\d]/g,'');return s===''?null:parseInt(s,10)};
+let store={best:{},seen:{}};try{Object.assign(store,JSON.parse(localStorage.getItem('p3units')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('p3units',JSON.stringify(store))}catch(e){}};
+
+/* ---------- unit families (big → small) ---------- */
+const FAM={
+ len:{name:'ความยาว',icon:'📏',c:'#2f6fd6',chains:[{u:['กิโลเมตร','เมตร','เซนติเมตร','มิลลิเมตร'],f:[1000,100,10],pairs:[[0,1],[1,2],[2,3]]}],
+  rhyme:'กิโลเมตรละ <b>พันเมตร</b><br>เมตรละ <b>ร้อยเซนติเมตร</b><br>เซนติเมตรละ <b>สิบมิลลิเมตร</b>',
+  anchor:[['1 มิลลิเมตร','ขีดเล็กที่สุดบนไม้บรรทัด'],['1 เซนติเมตร','ประมาณความกว้างเล็บนิ้วก้อย'],['1 เมตร','ประมาณความกว้างประตูห้อง'],['1 กิโลเมตร','เดินประมาณ 12–15 นาที']],
+  ctx:[['ริบบิ้นสีแดง','ริบบิ้นสีฟ้า','ยาว'],['เชือกเส้นแรก','เชือกเส้นที่สอง','ยาว'],['ผ้าลายดอก','ผ้าสีพื้น','ยาว']]},
+ mass:{name:'การชั่ง (น้ำหนัก)',icon:'⚖️',c:'#c2410c',chains:[{u:['ตัน','กิโลกรัม','ขีด','กรัม'],f:[1000,10,100],pairs:[[0,1],[1,2],[2,3],[1,3]]}],
+  rhyme:'ตันละ <b>พันกิโลกรัม</b><br>กิโลกรัมละ <b>สิบขีด</b><br>ขีดละ <b>ร้อยกรัม</b><br>กิโลกรัมละ <b>พันกรัม</b>',
+  anchor:[['1 กรัม','คลิปหนีบกระดาษ 1 อัน'],['1 ขีด (100 กรัม)','สบู่ประมาณ 1 ก้อน'],['1 กิโลกรัม','น้ำตาลทราย 1 ถุง'],['1 ตัน','รถยนต์คันเล็ก ๆ 1 คัน']],
+  ctx:[['แป้ง','น้ำตาล','หนัก'],['เนื้อหมู','เนื้อไก่','หนัก'],['มะม่วง','ส้ม','หนัก']]},
+ vol:{name:'การตวง (ปริมาตร)',icon:'🧴',c:'#0e8a8a',chains:[{u:['ลูกบาศก์เมตร','ลิตร','มิลลิลิตร'],f:[1000,1000],pairs:[[0,1],[1,2]]},{u:['เกวียน','ถัง','ลิตร'],f:[100,20],pairs:[[0,1],[1,2]]}],
+  rhyme:'ลูกบาศก์เมตรละ <b>พันลิตร</b><br>ลิตรละ <b>พันมิลลิลิตร</b><br>เกวียนละ <b>ร้อยถัง</b> · ถังละ <b>ยี่สิบลิตร</b>',
+  anchor:[['1 มิลลิลิตร','น้ำประมาณ 20 หยด'],['1 ลิตร','ขวดน้ำดื่มขนาด 1 ลิตร'],['1 ถัง','20 ลิตร (ถังตวงข้าวแบบไทย)'],['1 ลูกบาศก์เมตร','กล่องกว้าง ยาว สูง ด้านละ 1 เมตร จุน้ำได้ 1,000 ลิตร']],
+  ctx:[['น้ำส้ม','น้ำมะนาว','จุ'],['น้ำมันพืช','น้ำปลา','จุ'],['นม','น้ำเปล่า','จุ']]},
+ money:{name:'เงิน',icon:'🪙',c:'#b8860b',chains:[{u:['บาท','สตางค์'],f:[100],pairs:[[0,1]]}],
+  rhyme:'บาทละ <b>ร้อยสตางค์</b><br>ห้าสิบสตางค์ 2 เหรียญ = 1 บาท<br>ยี่สิบห้าสตางค์ 4 เหรียญ = 1 บาท',
+  anchor:[['ธนบัตร 100 บาท 1 ใบ','เหรียญ 1 บาท 100 เหรียญ'],['1 บาท','100 สตางค์'],['50 สตางค์','ครึ่งบาท'],['25 สตางค์','หนึ่งในสี่ของบาท']],
+  ctx:[['ขนม','น้ำผลไม้','ราคา'],['สมุด','ดินสอ','ราคา'],['ผงซักฟอก','น้ำยาล้างจาน','ราคา']]}
+};
+const FK=Object.keys(FAM);
+const fac=(ch,i,j)=>ch.f.slice(i,j).reduce((a,b)=>a*b,1);
+const Z=f=>{let z=0;while(f%10==0&&f>1){f/=10;z++}return f==1?z:-1};
+const mixTxt=(v,u1,u2,f)=>{const a=Math.floor(v/f),b=v%f;return a&&b?`${fm(a)} ${u1} ${fm(b)} ${u2}`:a?`${fm(a)} ${u1}`:`${fm(b)} ${u2}`};
+
+/* ---------- pictures ---------- */
+function stairs(fk,ci=0,hi=null){const F=FAM[fk],ch=F.chains[ci],n=ch.u.length,BW=150,BH=50,X0=78,DX=n>3?165:180,DY=72,W=X0+BW+DX*(n-1)+90,H=BH+DY*(n-1)+24;let s='';
+  for(let i=0;i<n;i++){const x=X0+i*DX,y=10+i*DY,on=hi&&i>=Math.min(...hi)&&i<=Math.max(...hi);
+    s+=`<rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="12" fill="${on?F.c:'light-dark(#eef1f5,#2a2e35)'}" stroke="${F.c}" stroke-width="2"/><text x="${x+BW/2}" y="${y+32}" font-size="${ch.u[i].length>9?16:19}" font-weight="700" text-anchor="middle" fill="${on?'#fff':'currentColor'}">${ch.u[i]}</text>`;
+    if(i<n-1){const nx=x+DX,ny=y+DY,ax=nx+BW*0.45,ux=x+BW*0.3;
+      s+=`<path d="M${x+BW} ${y+BH/2} Q${ax} ${y+BH/2} ${ax} ${ny-3}" fill="none" stroke="#1d9a52" stroke-width="3"/><path d="M${ax-6} ${ny-11} L${ax} ${ny-1} L${ax+6} ${ny-11}" fill="none" stroke="#1d9a52" stroke-width="3"/><text x="${ax+10}" y="${y+BH/2+18}" font-size="17" font-weight="700" fill="#1d9a52">× ${fm(ch.f[i])}</text>`;
+      s+=`<path d="M${nx} ${ny+BH/2} Q${ux} ${ny+BH/2} ${ux} ${y+BH+3}" fill="none" stroke="#d0453f" stroke-width="3"/><path d="M${ux-6} ${y+BH+11} L${ux} ${y+BH+1} L${ux+6} ${y+BH+11}" fill="none" stroke="#d0453f" stroke-width="3"/><text x="${ux-10}" y="${ny+BH/2+6}" font-size="17" font-weight="700" fill="#d0453f" text-anchor="end">÷ ${fm(ch.f[i])}</text>`}}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="บันไดหน่วย${F.name}: ลงบันไดคูณ ขึ้นบันไดหาร" style="max-width:${W}px">${s}</svg>`}
+function digits(n,zPad=0,zeros=0){const s=String(n);return `<span class="box">${[...s].map((d,i)=>`<span class="${i>=s.length-zeros?'z':''}">${d}</span>`).join('')}</span>`}
+function boxes(a,b,f){const z=Z(f);if(z<1)return '';const bs=String(b).padStart(z,'0'),real=String(b).length;
+  return `<span class="box">${[...String(a)].map(d=>`<span class="bg">${d}</span>`).join('')}</span> <b>|</b> <span class="box">${[...bs].map((d,i)=>`<span class="${i<z-real?'z':''}">${d}</span>`).join('')}</span>`}
+
+/* ---------- lessons ---------- */
+const TIPS=[
+ ['ทำไมหน่วยเล็ก ตัวเลขถึงเยอะ?',()=>`<p>ธนบัตร <b>100 บาท 1 ใบ</b> มีค่าเท่ากับเหรียญ <b>1 บาท 100 เหรียญ</b> — มีค่าเท่ากัน แต่<b>นับเหรียญได้เยอะกว่า</b></p><p>หน่วยวัดก็เหมือนกัน: <b>1 กิโลกรัม</b> (หน่วยใหญ่) = <b>1,000 กรัม</b> (หน่วยเล็ก) หนักเท่ากัน แต่ตัวเลขของกรัมเยอะกว่ามาก</p><div class="key">🔑 <b>กฎทอง:</b> เปลี่ยนเป็น<b>หน่วยเล็กลง → ตัวเลขต้องโตขึ้น</b> · เปลี่ยนเป็น<b>หน่วยใหญ่ขึ้น → ตัวเลขต้องเล็กลง</b><br>ทำเสร็จแล้วถามตัวเองทุกครั้งว่า "ตัวเลขโตขึ้นหรือเล็กลง ถูกทางไหม?"</div>`],
+ ['บันไดหน่วย: ลงคูณ ขึ้นหาร',()=>`${stairs('mass')}<ul><li>หน่วยใหญ่อยู่<b>บนสุด</b> หน่วยเล็กอยู่<b>ล่างสุด</b></li><li><b>ลงบันได</b> (ใหญ่ → เล็ก) = <b style="color:#1d9a52">คูณ ×</b></li><li><b>ขึ้นบันได</b> (เล็ก → ใหญ่) = <b style="color:#d0453f">หาร ÷</b></li><li>ลงหลายขั้น ก็คูณทุกขั้น: กิโลกรัม → กรัม = ×10 แล้ว ×100 = <b>×1,000</b></li></ul><div class="rhyme">"ลงบันได <b>คูณ</b> · ขึ้นบันได <b>หาร</b>"</div>`],
+ ['เติมศูนย์ ตัดศูนย์',()=>`<p>คูณด้วย 10, 100, 1,000 ไม่ต้องตั้งคูณ แค่<b>นับเลขศูนย์</b>แล้วเติมท้าย</p><table class="tbl"><tr><th>คูณ</th><th>ทำอย่างไร</th><th>ตัวอย่าง</th></tr><tr><td>× 10</td><td>เติม 0 <b>1 ตัว</b></td><td>3 กก. = ${digits(30,0,1)} ขีด</td></tr><tr><td>× 100</td><td>เติม 0 <b>2 ตัว</b></td><td>5 ม. = ${digits(500,0,2)} ซม.</td></tr><tr><td>× 1,000</td><td>เติม 0 <b>3 ตัว</b></td><td>8 กก. = ${digits(8000,0,3)} กรัม</td></tr></table><p>หารด้วย 10, 100, 1,000 = <b>ตัด 0 ท้ายออก</b> เท่าจำนวนศูนย์: 7,000 มล. ÷ 1,000 → ตัด 0 สามตัว → <b>7 ลิตร</b></p><div class="demo" id="zdemo"></div><div class="key"><span class="warn">กับดักที่เคยพลาด:</span> 8 กิโลกรัม = <b>8,000</b> กรัม (ไม่ใช่ 800) เพราะ 1 กก. = 1,000 กรัม มี 0 <b>สามตัว</b></div>`],
+ ['คำช่วยจำ (ท่องให้ขึ้นใจ)',()=>`<p><b>คำหน้าหน่วย</b> บอกตัวเลขให้เรา:</p><table class="tbl"><tr><th>คำ</th><th>แปลว่า</th><th>ตัวอย่าง</th></tr><tr><td><b>กิโล</b></td><td>พัน (1,000)</td><td>1 กิโลกรัม = 1,000 กรัม · 1 กิโลเมตร = 1,000 เมตร</td></tr><tr><td><b>เซนติ</b></td><td>แบ่งเป็นร้อย (100)</td><td>1 เมตร = 100 เซนติเมตร</td></tr><tr><td><b>มิลลิ</b></td><td>แบ่งเป็นพัน (1,000)</td><td>1 ลิตร = 1,000 มิลลิลิตร · 1 เมตร = 1,000 มิลลิเมตร</td></tr></table><p><b>หน่วยไทยที่ต้องจำเอง:</b> ขีด = 100 กรัม · ถัง = 20 ลิตร · เกวียน = 100 ถัง · ตัน = 1,000 กิโลกรัม</p>${FK.map(k=>`<div class="rhyme">${FAM[k].icon} ${FAM[k].rhyme}</div>`).join('')}`],
+ ['หน่วยผสม: ใช้กล่องตัวเลข',()=>`<p>"3 กิโลกรัม 700 กรัม" เป็นกี่กรัม? → กรัมมีได้มากสุด 999 จึงมี <b>3 กล่อง</b></p><p style="font-size:22px">${boxes(3,700,1000)} = <b>3,700</b> กรัม</p><p>ถ้าตัวเลขไม่เต็มกล่อง ให้<b>เติม 0 ข้างหน้า</b>:</p><p style="font-size:22px">3 กก. 50 ก. → ${boxes(3,50,1000)} = <b>3,050</b> กรัม</p><div class="key"><span class="warn">กับดัก!</span> 3 กก. 50 ก. ไม่ใช่ 350 กรัม · 2 ลิตร 5 มล. = <b>2,005</b> มล. (ไม่ใช่ 25)</div><table class="tbl"><tr><th>คู่หน่วย</th><th>หน่วยเล็กมีกี่กล่อง</th></tr><tr><td>กก. | กรัม · ล. | มล. · กม. | ม.</td><td>3 กล่อง (หลักร้อย)</td></tr><tr><td>ม. | ซม. · ขีด | กรัม · บาท | สตางค์</td><td>2 กล่อง</td></tr><tr><td>กก. | ขีด · ซม. | มม.</td><td>1 กล่อง</td></tr></table><p><b>กลับทาง</b> (หน่วยเล็ก → หน่วยผสม): ตัดกล่องจากข้างหลัง เช่น 3,450 ลิตร → 3 | 450 → <b>3 ลบ.ม. 450 ลิตร</b></p>`],
+ ['คำว่า "ครึ่ง"',()=>`<table class="tbl"><tr><th>ครึ่ง…</th><th>เท่ากับ</th></tr><tr><td>ครึ่งกิโลกรัม</td><td><b>500 กรัม</b> = <b>5 ขีด</b></td></tr><tr><td>ครึ่งขีด</td><td><b>50 กรัม</b></td></tr><tr><td>ครึ่งลิตร</td><td><b>500 มิลลิลิตร</b></td></tr><tr><td>ครึ่งเมตร</td><td><b>50 เซนติเมตร</b></td></tr><tr><td>ครึ่งกิโลเมตร</td><td><b>500 เมตร</b></td></tr><tr><td>ครึ่งบาท</td><td><b>50 สตางค์</b></td></tr></table><p>"2 กิโลกรัมครึ่ง" = 2 กก. + ครึ่ง กก. = 2,000 + 500 = <b>2,500 กรัม</b> = <b>25 ขีด</b></p><div class="key">ครึ่ง = เอา 1 หน่วยใหญ่มาแบ่ง 2 ส่วนเท่า ๆ กัน</div>`],
+ ['เปรียบเทียบต้องแปลงก่อน',()=>`<p>เทียบ "5 กิโลกรัม" กับ "10 ขีด" ห้ามดูแค่ตัวเลข! ต้องเปลี่ยนให้เป็น<b>หน่วยเดียวกัน</b>ก่อน</p><ol class="steps"><li>เปลี่ยนเป็นหน่วยเล็ก: 5 กก. = 50 ขีด</li><li>เทียบ 50 ขีด กับ 10 ขีด</li><li>50 มากกว่า 10 → <b>5 กิโลกรัม หนักกว่า 10 ขีด</b></li></ol><div class="key">2 กิโลกรัม <b>เบากว่า</b> 2,500 กรัม เพราะ 2 กก. = 2,000 กรัม</div>`],
+ ['ของรอบตัว ช่วยเดาคำตอบ',()=>`<p>จำของจริงไว้ จะรู้ว่าคำตอบสมเหตุสมผลไหม</p>${FK.map(k=>`<table class="tbl"><tr><th colspan="2">${FAM[k].icon} ${FAM[k].name}</th></tr>${FAM[k].anchor.map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('')}</table>`).join('')}<div class="key">ถ้าคิดได้ว่า "นมกล่องเล็ก 31,000 ลิตร" แปลว่าผิดแน่ ๆ — ของจริงคือ <b>31 ลิตร = 31,000 มิลลิลิตร</b></div>`]
+];
+const famLes=k=>{const F=FAM[k];return [
+ [`บันได${F.name}`,()=>F.chains.map((c,i)=>stairs(k,i)).join('<br>')+`<div class="rhyme">${F.rhyme}</div>`],
+ [`ตัวอย่างทีละขั้น`,()=>{const ch=F.chains[0],p=ch.pairs[0],f=fac(ch,p[0],p[1]),[u1,u2]=[ch.u[p[0]],ch.u[p[1]]],a=4,b=f>=1000?250:f>=100?25:f>=20?5:3;
+   return `<p><b>① ลงบันได:</b> ${a} ${u1} = ? ${u2}</p><ol class="steps"><li>${u1} อยู่บน ${u2} อยู่ล่าง → ลงบันได → <b>คูณ ${fm(f)}</b></li><li>${a} × ${fm(f)} = <b>${fm(a*f)}</b> ${u2}</li></ol>
+   <p><b>② ขึ้นบันได:</b> ${fm(a*f)} ${u2} = ? ${u1}</p><ol class="steps"><li>เล็ก → ใหญ่ → ขึ้นบันได → <b>หาร ${fm(f)}</b></li><li>${fm(a*f)} ÷ ${fm(f)} = <b>${a}</b> ${u1}</li></ol>
+   <p><b>③ หน่วยผสม:</b> ${a} ${u1} ${b} ${u2} = ? ${u2}</p><ol class="steps"><li>${a} ${u1} = ${fm(a*f)} ${u2}</li><li>บวกส่วนที่เหลือ: ${fm(a*f)} + ${b} = <b>${fm(a*f+b)}</b> ${u2}</li></ol>`}],
+ [`ของรอบตัว`,()=>`<table class="tbl">${F.anchor.map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('')}</table>`]]};
+
+/* ---------- question generators ---------- */
+const VAL=f=>f==10?ri(2,40):f==20?ri(2,12):f==100?ri(2,25):ri(2,15);
+const REM=f=>f==10?ri(1,9):f==20?ri(1,19):f==100?pick([5,10,25,50,75,ri(1,99)]):pick([5,50,250,500,750,ri(1,99),ri(1,19)*50]);
+function pickPair(fk,adj){const F=FAM[fk],ci=ri(0,F.chains.length-1),ch=F.chains[ci];const ps=adj?ch.pairs.filter(p=>p[1]-p[0]==1):ch.pairs,[i,j]=pick(ps);return {F,ci,ch,i,j,f:fac(ch,i,j),u1:ch.u[i],u2:ch.u[j]}}
+function hintFor(P,dir){const zz=Z(P.f);return `${stairs(Object.keys(FAM).find(k=>FAM[k]===P.F),P.ci,[P.i,P.j])}<p>${P.u1} → ${P.u2} ${dir=='down'?`<b style="color:#1d9a52">ลงบันได คูณ ${fm(P.f)}</b>`:`<b style="color:#d0453f">ขึ้นบันได หาร ${fm(P.f)}</b>`}${zz>0?` (${dir=='down'?'เติม':'ตัด'} 0 ${zz} ตัว)`:''}</p>`}
+const G={
+ down(fk){const P=pickPair(fk),n=VAL(P.f),zz=Z(P.f);return {q:`${fm(n)} ${P.u1} = ? ${P.u2}`,a:[n*P.f],u:[P.u2],hint:hintFor(P,'down'),exp:[`${P.u1} → ${P.u2} คือ<b>ลงบันได</b> → คูณ ${fm(P.f)}`,zz>0?`× ${fm(P.f)} = เติม 0 ท้าย ${zz} ตัว: ${fm(n)} → <b>${fm(n*P.f)}</b>`:`${fm(n)} × ${P.f} = <b>${fm(n*P.f)}</b>`]}},
+ up(fk){const P=pickPair(fk),n=VAL(P.f),zz=Z(P.f);return {q:`${fm(n*P.f)} ${P.u2} = ? ${P.u1}`,a:[n],u:[P.u1],hint:hintFor(P,'up'),exp:[`${P.u2} → ${P.u1} คือ<b>ขึ้นบันได</b> → หาร ${fm(P.f)}`,zz>0?`÷ ${fm(P.f)} = ตัด 0 ท้ายออก ${zz} ตัว: ${fm(n*P.f)} → <b>${fm(n)}</b>`:`${fm(n*P.f)} ÷ ${P.f} = <b>${n}</b>`]}},
+ mixD(fk){const P=pickPair(fk,true),a=ri(1,P.f>=100?12:20),b=REM(P.f),v=a*P.f+b,zz=Z(P.f);return {q:`${fm(a)} ${P.u1} ${fm(b)} ${P.u2} = ? ${P.u2}`,a:[v],u:[P.u2],hint:hintFor(P,'down')+(zz>0?`<p>ใช้กล่อง: ${boxes(a,b,P.f)}</p>`:''),exp:[`${fm(a)} ${P.u1} = ${fm(a)} × ${fm(P.f)} = ${fm(a*P.f)} ${P.u2}`,`บวก ${fm(b)} ${P.u2}: ${fm(a*P.f)} + ${fm(b)} = <b>${fm(v)}</b>`,...(zz>0?[`วิธีกล่อง: ${boxes(a,b,P.f)} → ${fm(v)}`]:[])]}},
+ mixU(fk){const P=pickPair(fk,true),a=ri(1,P.f>=100?12:20),b=REM(P.f),v=a*P.f+b;return {q:`${fm(v)} ${P.u2} = ? ${P.u1} ? ${P.u2}`,a:[a,b],u:[P.u1,P.u2],hint:hintFor(P,'up')+`<p>${fm(P.f)} ${P.u2} รวมเป็น 1 ${P.u1} — ลองดูว่ามี ${fm(P.f)} อยู่กี่ชุด แล้วเหลือเท่าไร</p>`,exp:[`ใน ${fm(v)} มี ${fm(P.f)} อยู่ <b>${a}</b> ชุด (${a} × ${fm(P.f)} = ${fm(a*P.f)})`,`เหลือ ${fm(v)} − ${fm(a*P.f)} = <b>${fm(b)}</b> ${P.u2}`,`ตอบ <b>${mixTxt(v,P.u1,P.u2,P.f)}</b>`]}},
+ half(fk){const P0=pickPair(fk,false);if(P0.f%2){return G.down(fk)}const P=P0,a=ri(1,P0.f==10?30:15),v=a*P.f+P.f/2;return {q:`${a} ${P.u1}ครึ่ง = ? ${P.u2}`,a:[v],u:[P.u2],hint:hintFor(P,'down')+`<p>ครึ่ง ${P.u1} = ${fm(P.f)} ÷ 2 = ${fm(P.f/2)} ${P.u2}</p>`,exp:[`${a} ${P.u1} = ${fm(a*P.f)} ${P.u2}`,`ครึ่ง ${P.u1} = ${fm(P.f/2)} ${P.u2}`,`รวม ${fm(a*P.f)} + ${fm(P.f/2)} = <b>${fm(v)}</b>`]}},
+ cmp(fk){const P=pickPair(fk),a=ri(1,9),base=a*P.f;const r=Math.random(),v2=r<.34?base:r<.67?base+pick([1,Math.max(1,P.f/2),P.f]):base-pick([1,Math.max(1,P.f/2)]);
+  const L=`${a} ${P.u1}`,R=`${fm(v2)} ${P.u2}`,rel=base>v2?'มากกว่า':base<v2?'น้อยกว่า':'เท่ากับ';const w=fk=='mass'?{มากกว่า:'หนักกว่า',น้อยกว่า:'เบากว่า',เท่ากับ:'เท่ากับ'}:{มากกว่า:'มากกว่า',น้อยกว่า:'น้อยกว่า',เท่ากับ:'เท่ากับ'};
+  const sw=Math.random()<.5;return {q:sw?`${R} ___ ${L}`:`${L} ___ ${R}`,opts:['มากกว่า','น้อยกว่า','เท่ากับ'].map(x=>w[x]),a:w[sw?(rel=='มากกว่า'?'น้อยกว่า':rel=='น้อยกว่า'?'มากกว่า':'เท่ากับ'):rel],hint:hintFor(P,'down')+'<p>เปลี่ยนให้เป็นหน่วยเดียวกันก่อน แล้วค่อยเทียบ</p>',exp:[`เปลี่ยน ${L} เป็น ${P.u2}: ${a} × ${fm(P.f)} = ${fm(base)} ${P.u2}`,`เทียบ ${fm(base)} ${P.u2} กับ ${fm(v2)} ${P.u2}`,`ดังนั้น ${sw?R:L} <b>${w[sw?(rel=='มากกว่า'?'น้อยกว่า':rel=='น้อยกว่า'?'มากกว่า':'เท่ากับ'):rel]}</b> ${sw?L:R}`]}},
+ word(fk){const WP={len:[[1,2]],mass:[[1,2],[1,3]],vol:[[1,2]],money:[[0,1]]}[fk],[wi,wj]=pick(WP),F0=FAM[fk],ch0=F0.chains[0],P={F:F0,ci:0,ch:ch0,i:wi,j:wj,f:fac(ch0,wi,wj),u1:ch0.u[wi],u2:ch0.u[wj]},F=F0,[x,y,vb]=pick(F.ctx),a1=ri(2,15),b1=REM(P.f),a2=ri(1,a1-1),b2=REM(P.f),v1=a1*P.f+b1,v2=a2*P.f+b2,add=Math.random()<.5,r=add?v1+v2:v1-v2;
+  const m1=mixTxt(v1,P.u1,P.u2,P.f),m2=mixTxt(v2,P.u1,P.u2,P.f),ra=Math.floor(r/P.f),rb=r%P.f;
+  const q=fk=='vol'?(add?`มี${x} ${m1} และ${y} ${m2} รวมกันเท่าไร`:`มี${x} ${m1} และ${y} ${m2} ${x}มากกว่า${y}เท่าไร`):add?`${x}${vb} ${m1} ${y}${vb} ${m2} รวมกันเท่าไร`:`${x}${vb} ${m1} ${y}${vb} ${m2} ${x}${fk=='money'?'แพง':fk=='mass'?'หนัก':'ยาว'}กว่า${y}เท่าไร`;
+  const ex=add?[`ตั้งตาราง ${P.u1} | ${P.u2} แล้วบวกทีละช่อง`,`${P.u2}: ${fm(b1)} + ${fm(b2)} = ${fm(b1+b2)}${b1+b2>=P.f?` ครบ ${fm(P.f)} ทด 1 ${P.u1} เหลือ ${fm(b1+b2-P.f)}`:''}`,`${P.u1}: ${a1} + ${a2}${b1+b2>=P.f?' + 1':''} = ${ra}`,`ตอบ <b>${mixTxt(r,P.u1,P.u2,P.f)}</b>`]
+   :[`"มากกว่าเท่าไร" ใช้<b>ลบ</b> ตั้งตาราง ${P.u1} | ${P.u2}`,b1<b2?`${P.u2}: ${fm(b1)} ไม่พอลบ ${fm(b2)} → ยืม 1 ${P.u1} = ${fm(P.f)} ${P.u2} → ${fm(b1+P.f)} − ${fm(b2)} = ${fm(rb)}`:`${P.u2}: ${fm(b1)} − ${fm(b2)} = ${fm(rb)}`,`${P.u1}: ${a1}${b1<b2?' − 1':''} − ${a2} = ${ra}`,`ตอบ <b>${mixTxt(r,P.u1,P.u2,P.f)}</b>`];
+  return {q,a:[ra,rb],u:[P.u1,P.u2],hint:hintFor(P,'down')+`<p>${add?'บวก':'ลบ'}ทีละช่อง: ช่อง${P.u2}ก่อน แล้วค่อยช่อง${P.u1} · ${fm(P.f)} ${P.u2} = 1 ${P.u1}</p>`,exp:ex}}
+};
+/* trap level: the exact mistakes from the worksheets */
+function trap(){const t=ri(1,6);
+ if(t==1){const n=ri(2,12);return {q:`${n} กิโลกรัม = ? กรัม`,a:[n*1000],u:['กรัม'],hint:hintFor(pickPair2('mass',1,3),'down'),exp:[`1 กก. = 1,000 กรัม (0 <b>สามตัว</b>)`,`${n} → เติม 0 สามตัว → <b>${fm(n*1000)}</b> <span class="warn">(ไม่ใช่ ${fm(n*100)})</span>`]}}
+ if(t==2){const a=ri(1,9),b=pick([5,20,50,80]);return {q:`${a} กิโลกรัม ${b} กรัม = ? กรัม`,a:[a*1000+b],u:['กรัม'],hint:`<p>กรัมมี 3 กล่อง: ${boxes(a,b,1000)}</p>`,exp:[`กรัมต้องมี 3 กล่อง: ${boxes(a,b,1000)}`,`= <b>${fm(a*1000+b)}</b> <span class="warn">(ไม่ใช่ ${a}${b})</span>`]}}
+ if(t==3){const n=ri(11,45);return {q:`${n} ลิตร = ? มิลลิลิตร`,a:[n*1000],u:['มิลลิลิตร'],hint:`<p>1 ลิตร = 1,000 มิลลิลิตร</p>`,exp:[`${n} × 1,000 = <b>${fm(n*1000)} มิลลิลิตร</b>`,`<span class="warn">ระวัง:</span> ${n} ลิตร ≠ ${fm(n*1000)} <u>ลิตร</u> — หน่วยต้องเปลี่ยนเป็นมิลลิลิตรด้วย`]}}
+ if(t==4){const n=ri(2,9);return {q:`${n} กิโลกรัม = ? ขีด`,a:[n*10],u:['ขีด'],hint:`<p>1 กก. = 10 ขีด (0 ตัวเดียว)</p>`,exp:[`กิโลกรัม → ขีด คูณ <b>10</b> (ไม่ใช่ 100)`,`${n} × 10 = <b>${n*10} ขีด</b>`]}}
+ if(t==5){const n=ri(2,9);return {q:`${n} ขีด = ? กรัม`,a:[n*100],u:['กรัม'],hint:`<p>1 ขีด = 100 กรัม</p>`,exp:[`ขีด → กรัม คูณ <b>100</b>`,`${n} × 100 = <b>${n*100} กรัม</b>`]}}
+ const n=ri(2,9),c=ri(1,9)*10;return {q:`${n} ลิตร ${c} มิลลิลิตร = ? มิลลิลิตร`,a:[n*1000+c],u:['มิลลิลิตร'],hint:`<p>มิลลิลิตรมี 3 กล่อง: ${boxes(n,c,1000)}</p>`,exp:[`${boxes(n,c,1000)} → <b>${fm(n*1000+c)}</b> <span class="warn">(ไม่ใช่ ${n}${c})</span>`]}}
+function pickPair2(fk,i,j){const F=FAM[fk],ch=F.chains[0];return {F,ci:0,ch,i,j,f:fac(ch,i,j),u1:ch.u[i],u2:ch.u[j]}}
+
+const LV=[['down','ลงบันได (หน่วยใหญ่ → หน่วยเล็ก)','คูณ · เติม 0'],['up','ขึ้นบันได (หน่วยเล็ก → หน่วยใหญ่)','หาร · ตัด 0'],['mixD','หน่วยผสม → หน่วยเล็ก','ใช้กล่องตัวเลข'],['mixU','หน่วยเล็ก → หน่วยผสม','แบ่งกล่องจากข้างหลัง'],['half','คำว่า "ครึ่ง"','ครึ่งกิโล ครึ่งลิตร ครึ่งบาท'],['cmp','เปรียบเทียบ','แปลงให้หน่วยเดียวกันก่อน'],['word','โจทย์ปัญหา บวก/ลบ','ทด · ยืม'],['all','ด่านรวมทุกแบบ','สุ่มทุกแบบ 10 ข้อ']];
+function makeQs(fk,lv){const out=[],seen=new Set();let g=0;while(out.length<10&&g++<200){let q;
+  if(fk=='trap')q=trap();else if(fk=='mixall'){const k=pick(FK),t=pick(LV.slice(0,7))[0];q=G[t](k)}else{const t=lv=='all'?pick(LV.slice(0,7))[0]:lv;q=G[t](fk)}
+  if(!seen.has(q.q)||g>150){seen.add(q.q);out.push(q)}}return out}
+
+/* ---------- views ---------- */
+let V={view:'home'};const app=$('#app');
+function setHead(t,s,c,back){$('#ttl').textContent=t;$('#sub').textContent=s;document.documentElement.style.setProperty('--c',c||'#2f6fd6');$('#back').hidden=!back;window.scrollTo(0,0)}
+const stars=k=>{const b=store.best[k];return b==null?'':b>=10?'⭐⭐⭐':b>=8?'⭐⭐':b>=5?'⭐':'·'};
+function home(){V={view:'home'};setHead('เก่งแปลงหน่วย ป.3','ความยาว · การชั่ง · การตวง · เงิน — เรียนเคล็ดลับจำ แล้วฝึกเป็นด่าน มีวิธีทำทุกข้อ','#2f6fd6',false);
+ const tipDone=(store.seen.tips||[]).length>=TIPS.length;
+ app.innerHTML=`<div class="lbl">① เริ่มที่นี่: เคล็ดลับจำ</div><button class="card big" data-go="tips" style="width:100%"><span class="ic">💡</span><b>8 เคล็ดลับแปลงหน่วย</b><small>บันไดหน่วย · เติมศูนย์ตัดศูนย์ · คำช่วยจำ · กล่องตัวเลข · ครึ่ง · กับดักที่เคยพลาด</small><span class="st">${tipDone?'✓ อ่านครบแล้ว':`อ่านแล้ว ${(store.seen.tips||[]).length}/${TIPS.length} หน้า`}</span></button>
+ <div class="lbl">② เลือกหน่วยที่จะฝึก</div><div class="grid">${FK.map(k=>{const F=FAM[k],got=LV.filter(l=>store.best[k+':'+l[0]]>=8).length;return `<button class="card fam" style="--fc:${F.c}" data-fam="${k}"><span class="ic">${F.icon}</span><b>${F.name}</b><small>${F.chains.map(c=>c.u.join(' · ')).join('<br>')}</small><span class="st">ผ่านแล้ว ${got}/${LV.length} ด่าน</span></button>`}).join('')}</div>
+ <div class="lbl">③ ด่านพิเศษ</div>
+ <button class="lv" data-play="trap:x" style="--fc:#d0453f"><span class="n">!</span><span class="t"><b>ด่านกับดัก</b><small>ข้อที่น้องเคยทำผิดในสมุด เช่น 8 กก. = ? กรัม · 3 กก. 50 ก.</small></span><span class="s">${stars('trap:x')}</span></button>
+ <button class="lv" data-play="mixall:x" style="--fc:#7c3aed"><span class="n">★</span><span class="t"><b>ด่านท้าทาย: รวมทุกหน่วย</b><small>ความยาว การชั่ง การตวง เงิน สุ่มทุกแบบ</small></span><span class="s">${stars('mixall:x')}</span></button>
+ <p class="foot">ทำได้ 8 ข้อขึ้นไป = ผ่านด่าน · คะแนนเก็บไว้ในเครื่องนี้</p>`}
+function fam(k){const F=FAM[k];V={view:'fam',k};setHead(`${F.icon} ${F.name}`,F.chains.map(c=>c.u.join(' → ')).join(' · '),F.c,true);
+ const fl=famLes(k),sn=(store.seen['f'+k]||[]).length;
+ app.innerHTML=`<div class="panel">${stairs(k,0)}${F.chains.length>1?stairs(k,1):''}<div class="rhyme">${F.rhyme}</div><button class="btn pri" data-les="f${k}">📖 ทบทวนเรื่องนี้ (${fl.length} หน้า)${sn>=fl.length?' ✓':''}</button></div>
+ <div class="lbl">ด่านฝึก (ด่านละ 10 ข้อ)</div>${LV.map((l,i)=>`<button class="lv" style="--fc:${F.c}" data-play="${k}:${l[0]}"><span class="n">${i+1}</span><span class="t"><b>${l[1]}</b><small>${l[2]}</small></span><span class="s">${stars(k+':'+l[0])}</span></button>`).join('')}`}
+function lesson(id,i=0){const L=id=='tips'?TIPS:famLes(id.slice(1));V={view:'les',id,i};const s=new Set(store.seen[id]||[]);s.add(i);store.seen[id]=[...s];save();
+ const F=id=='tips'?null:FAM[id.slice(1)];if(id=='tips')setHead('💡 เคล็ดลับแปลงหน่วย',`หน้า ${i+1} จาก ${L.length}`,'#2f6fd6',true);else setHead(`${F.icon} ทบทวน${F.name}`,`หน้า ${i+1} จาก ${L.length}`,F.c,true);
+ app.innerHTML=`<div class="panel"><h2>${L[i][0]}</h2>${L[i][1]()}<div class="nav"><button class="btn" data-lp="-1" ${i==0?'disabled':''}>← ก่อนหน้า</button>${i<L.length-1?`<button class="btn pri" data-lp="1">ถัดไป →</button>`:`<button class="btn pri" data-lend>${id=='tips'?'เลือกหน่วยที่จะฝึก →':'ไปทำด่านฝึก →'}</button>`}</div><div class="dots">${L.map((_,j)=>`<i class="${j<=i||s.has(j)?'on':''}"></i>`).join('')}</div></div>`;
+ if(id=='tips'&&i==2)zdemo()}
+function zdemo(){const el=$('#zdemo');if(!el)return;let n=7,m=1000;const draw=()=>{const z=Z(m);el.innerHTML=`<span>ลองกด:</span>${[10,100,1000].map(x=>`<button class="chip" data-zm="${x}" aria-pressed="${x==m}">× ${fm(x)}</button>`).join('')}<span style="font-size:22px">${n} × ${fm(m)} = ${digits(n*m,0,z)}</span>`};draw();el.onclick=e=>{const b=e.target.closest('[data-zm]');if(b){m=+b.dataset.zm;draw()}}}
+function play(key){const [k,lv]=key.split(':');const F=FAM[k];const c=F?F.c:k=='trap'?'#d0453f':'#7c3aed';V={view:'quiz',key,k,lv,qs:makeQs(k,lv),i:0,score:0,done:false};
+ const name=k=='trap'?'ด่านกับดัก':k=='mixall'?'ด่านท้าทาย: รวมทุกหน่วย':`${F.name} · ${LV.find(l=>l[0]==lv)[1]}`;setHead(name,'พิมพ์คำตอบ แล้วกด "ตรวจ" · ติดตรงไหนกด "ตัวช่วย"',c,true);renderQ()}
+function renderQ(){const Q=V.qs[V.i];V.done=false;const inp=Q.opts?`<div class="opts">${Q.opts.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join('')}</div>`:`<div class="ans">= ${Q.u.map((u,j)=>`<input id="a${j}" class="${Q.u.length>1?'sm':''}" inputmode="numeric" autocomplete="off" aria-label="${u}" ${Q.u.length>1&&j>0?'placeholder="0"':''}> <b>${u}</b>`).join(' ')}</div>`;
+ app.innerHTML=`<div class="panel"><div class="qtop"><span>ข้อ ${V.i+1} / ${V.qs.length}</span><span>ถูก ${V.score} ข้อ</span></div><div class="prog"><i style="width:${V.i*10}%"></i></div><div class="q">${Q.q}</div>${inp}<div class="nav">${Q.opts?'':`<button class="btn" data-hint>💡 ตัวช่วย</button><button class="btn pri" data-check>ตรวจ ✓</button>`}</div><div id="hint" class="hint" hidden></div><div id="fb"></div></div>`;
+ const a0=$('#a0');if(a0)setTimeout(()=>a0.focus(),50)}
+function check(given){if(V.done)return;const Q=V.qs[V.i];let ok;
+ if(Q.opts){ok=given==Q.a;document.querySelectorAll('[data-o]').forEach(b=>{b.disabled=true;if(b.dataset.o==Q.a)b.classList.add('ok');else if(b.dataset.o==given)b.classList.add('no')})}
+ else{const v=Q.u.map((_,j)=>{const x=num($('#a'+j).value);return x==null&&Q.u.length>1&&j>0&&Q.a[j]===0?0:x});if(v.some(x=>x==null)){$('#fb').innerHTML='<div class="fb no">ใส่ตัวเลขให้ครบทุกช่องก่อนนะ</div>';return}ok=v.every((x,j)=>x===Q.a[j]);document.querySelectorAll('.ans input').forEach(e=>e.disabled=true)}
+ V.done=true;if(ok)V.score++;
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?pick(['ถูกต้อง! เก่งมาก 🎉','เยี่ยมเลย! ✨','ถูกแล้ว! 👍']):`ยังไม่ถูก ลองดูวิธีทำนะ — คำตอบคือ ${Q.opts?Q.a:Q.a.map((x,j)=>fm(x)+' '+Q.u[j]).join(' ')}`}</h3><ol class="steps">${Q.exp.map(s=>`<li>${s}</li>`).join('')}</ol></div><div class="nav"><span></span><button class="btn pri" data-next>${V.i<V.qs.length-1?'ข้อต่อไป →':'ดูผลคะแนน →'}</button></div>`;
+ document.querySelector('[data-check]')?.remove();document.querySelector('[data-hint]')?.remove();setTimeout(()=>document.querySelector('[data-next]')?.focus(),50)}
+function finish(){const s=V.score;store.best[V.key]=Math.max(store.best[V.key]??0,s);save();const msg=s>=10?'เต็มเลย! สุดยอด':s>=8?'ผ่านด่านแล้ว เก่งมาก':s>=5?'เกือบแล้ว! ลองอีกรอบนะ':'ไม่เป็นไร กลับไปอ่านเคล็ดลับแล้วลองใหม่';
+ app.innerHTML=`<div class="panel done"><div class="big">${s>=10?'🏆':s>=8?'🌟':s>=5?'💪':'📖'}</div><h2>ได้ ${s} / 10 ข้อ</h2><p>${msg}</p><p style="font-size:26px">${s>=10?'⭐⭐⭐':s>=8?'⭐⭐':s>=5?'⭐':''}</p><div class="nav" style="justify-content:center"><button class="btn" data-again>🔁 ทำด่านนี้อีกครั้ง (โจทย์ใหม่)</button>${V.k in FAM?`<button class="btn" data-les="f${V.k}">📖 ทบทวนเรื่องนี้</button>`:`<button class="btn" data-les="tips">💡 อ่านเคล็ดลับ</button>`}<button class="btn pri" data-up>กลับหน้าด่าน</button></div></div>`}
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.go=='tips')lesson('tips',0);else if(d.fam)fam(d.fam);else if(d.les)lesson(d.les,0);else if(d.lp)lesson(V.id,V.i+ +d.lp);
+ else if('lend' in d){V.id=='tips'?home():fam(V.id.slice(1))}else if(d.play)play(d.play);else if('check' in d)check();else if(d.o)check(d.o);
+ else if('hint' in d){const h=$('#hint');h.hidden=!h.hidden;h.innerHTML=V.qs[V.i].hint}
+ else if('next' in d){if(V.i<V.qs.length-1){V.i++;renderQ()}else finish()}
+ else if('again' in d)play(V.key);else if('up' in d){V.k in FAM?fam(V.k):home()}});
+app.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName=='INPUT'){const ins=[...document.querySelectorAll('.ans input')],i=ins.indexOf(e.target);if(i<ins.length-1)ins[i+1].focus();else check()}else if(e.key=='Enter'&&V.view=='quiz'&&V.done){document.querySelector('[data-next]')?.click()}});
+$('#back').onclick=()=>{if(V.view=='quiz'){V.k in FAM?fam(V.k):home()}else if(V.view=='les'){V.id=='tips'?home():fam(V.id.slice(1))}else home()};
+window.__u={G,trap,makeQs,FAM,LV,TIPS,famLes};
+home();
+}
+</script>
+</body>
+</html>
